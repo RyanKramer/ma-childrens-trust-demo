@@ -5,7 +5,7 @@
       utilityNotice: "Commonwealth of Massachusetts Public–Private Family Support Partner",
       langLabel: "Language:",
       menu: "Menu",
-      navSupport: "Find Support",
+      tabHome: "Home", tabFamilies: "Parents & Families", tabProviders: "Providers & Training", tabGrantees: "Grantees & Programs", tabImpact: "Impact & Donate", navSupport: "Find Support",
       navLibrary: "One Tough Job",
       navTrainings: "Trainings & Events",
       navCanopy: "CanopyMass",
@@ -60,7 +60,7 @@
       utilityNotice: "Socio público-privado de apoyo familiar del Estado de Massachusetts",
       langLabel: "Idioma:",
       menu: "Menú",
-      navSupport: "Buscar Apoyo",
+      tabHome: "Inicio", tabFamilies: "Padres y Familias", tabProviders: "Proveedores y Talleres", tabGrantees: "Programas y Socios", tabImpact: "Impacto y Donar", navSupport: "Buscar Apoyo",
       navLibrary: "Guías para Padres",
       navTrainings: "Capacitaciones",
       navCanopy: "CanopyMass",
@@ -115,7 +115,7 @@
       utilityNotice: "Parceiro Público–Privado de Apoio Familiar de Massachusetts",
       langLabel: "Idioma:",
       menu: "Menu",
-      navSupport: "Encontrar Apoio",
+      tabHome: "Início", tabFamilies: "Pais e Famílias", tabProviders: "Provedores e Treino", tabGrantees: "Programas e Parceiros", tabImpact: "Impacto e Doar", navSupport: "Encontrar Apoio",
       navLibrary: "Guias para Pais",
       navTrainings: "Treinamentos",
       navCanopy: "CanopyMass",
@@ -170,7 +170,7 @@
       utilityNotice: "Patnè Piblik–Prive Sipò Fanmi nan Massachusetts",
       langLabel: "Lang:",
       menu: "Meni",
-      navSupport: "Jwenn Sipò",
+      tabHome: "Akèy", tabFamilies: "Paran ak Fanmi", tabProviders: "Founisè ak Fòmasyon", tabGrantees: "Pwogram ak Patnè", tabImpact: "Enpak ak Don", navSupport: "Jwenn Sipò",
       navLibrary: "Gid pou Paran",
       navTrainings: "Fòmasyon",
       navCanopy: "CanopyMass",
@@ -223,6 +223,10 @@
   };
 
   const LOCATIONS = [
+    { name: "Boston Safe Sleep & Newborn Crib Partnership", county: "Suffolk", cities: "Boston, Chelsea, Revere, Winthrop", program: "Safe Sleep", languages: "English, Español, Kreyòl Ayisyen, Português", phone: "(617) 502-8715", hours: "Hospital-to-home Safe Sleep workshops & free portable crib referrals (Illustrative)" },
+    { name: "Central MA Safe Sleep & Infant Wellness Hub", county: "Worcester", cities: "Worcester, Fitchburg, Southbridge", program: "Safe Sleep", languages: "English, Español, Português", phone: "(508) 791-3290", hours: "Weekly newborn Safe Sleep classes & caregiver sleep-sack kits (Illustrative)" },
+    { name: "Commonwealth Family Support Training Institute", county: "Middlesex", cities: "Cambridge, Lowell, Framingham, Statewide Virtual", program: "Training", languages: "English, Español, Português", phone: "(617) 502-8750", hours: "CVENT professional workshops, Protective Factors & CEU certification (Illustrative)" },
+    { name: "Western MA Provider Training & Peer Network", county: "Hampden", cities: "Springfield, Holyoke, Northampton, Pittsfield", program: "Training", languages: "English, Español", phone: "(413) 733-6655", hours: "Monthly home-visitor coaching & Safe Kids Thrive facilitator training (Illustrative)" },
     { name: "Boston Family Center & Dorchester Hub", county: "Suffolk", cities: "Boston, Dorchester, Roxbury, Mattapan, Chelsea", program: "Family Center", languages: "English, Español, Kreyòl Ayisyen, Português", phone: "(617) 502-8700", hours: "Mon–Fri 9:00 AM–5:30 PM • Free drop-in playgroups" },
     { name: "Healthy Families Greater Lowell", county: "Middlesex", cities: "Lowell, Dracut, Billerica, Chelmsford, Tewksbury", program: "Healthy Families MA", languages: "English, Español, Português, Khmer", phone: "(978) 458-6282", hours: "Home visiting for first-time parents age 23 & under" },
     { name: "Central MA Family Center — Worcester", county: "Worcester", cities: "Worcester, Fitchburg, Leominster, Gardner", program: "Family Center", languages: "English, Español, Português, Vietnamese", phone: "(508) 791-3264", hours: "Mon–Sat • Parenting classes, concrete supports & FindHelp referrals" },
@@ -319,6 +323,14 @@
   modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !modal.hidden) closeModal(); });
 
+  const COUNTY_REGION = {
+    Suffolk: "Greater Boston", Norfolk: "Greater Boston",
+    Middlesex: "Northeast", Essex: "Northeast",
+    Worcester: "Central",
+    Hampden: "Western", Hampshire: "Western", Franklin: "Western", Berkshire: "Western",
+    Bristol: "Southeast & Cape", Plymouth: "Southeast & Cape", Barnstable: "Southeast & Cape", Dukes: "Southeast & Cape", Nantucket: "Southeast & Cape"
+  };
+  const regionSelect = document.getElementById("region-select");
   const countySelect = document.getElementById("county-select");
   const programSelect = document.getElementById("program-select");
   const townSearch = document.getElementById("town-search");
@@ -326,6 +338,7 @@
   const locatorCount = document.getElementById("locator-count");
 
   function renderLocations() {
+    const region = regionSelect ? regionSelect.value : "all";
     const county = countySelect.value;
     const program = programSelect.value;
     const q = townSearch.value.trim().toLowerCase();
@@ -334,7 +347,8 @@
       const matchCounty = county === "all" || loc.county === county || (county === "Franklin" && loc.cities.includes("Greenfield")) || (county === "Nantucket" && loc.cities.includes("Nantucket"));
       const matchProgram = program === "all" || loc.program === program;
       const hay = (loc.name + " " + loc.county + " " + loc.cities + " " + loc.program + " " + loc.languages).toLowerCase();
-      return matchCounty && matchProgram && (!q || hay.includes(q));
+      const matchRegion = region === "all" || COUNTY_REGION[loc.county] === region;
+      return matchRegion && matchCounty && matchProgram && (!q || hay.includes(q));
     });
 
     locatorCount.textContent = filtered.length === 1 ? "Showing 1 Massachusetts family support location" : "Showing " + filtered.length + " Massachusetts family support locations";
@@ -494,4 +508,90 @@
       '<p><strong>2027 Strategic Priority:</strong> Launching <strong>CanopyMass</strong> across all 14 counties to coordinate concrete family support and prevent child neglect upstream.</p>'
     );
   });
+
+  if (regionSelect) regionSelect.addEventListener("change", renderLocations);
+
+  // === Multi-View Statewide Portal Navigation ===
+  function switchPortalTab(tabId) {
+    document.querySelectorAll("[data-portal-tab]").forEach((btn) => {
+      const active = btn.dataset.portalTab === tabId;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-selected", String(active));
+    });
+    document.querySelectorAll("[data-view-group]").forEach((sec) => {
+      sec.hidden = sec.dataset.viewGroup !== tabId;
+    });
+    const nav = document.getElementById("primary-nav");
+    const menuBtn = document.getElementById("mobile-menu-btn");
+    if (nav && nav.classList.contains("open")) {
+      nav.classList.remove("open");
+      if (menuBtn) menuBtn.setAttribute("aria-expanded", "false");
+    }
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
+  document.querySelectorAll("[data-portal-tab]").forEach((btn) => {
+    btn.addEventListener("click", () => switchPortalTab(btn.dataset.portalTab));
+  });
+  document.querySelectorAll("[data-jump-tab]").forEach((btn) => {
+    btn.addEventListener("click", () => switchPortalTab(btn.dataset.jumpTab));
+  });
+  const brandLink = document.querySelector(".brand-lockup");
+  if (brandLink) {
+    brandLink.addEventListener("click", (e) => { e.preventDefault(); switchPortalTab("home"); });
+  }
+  const hashToTab = {
+    "#top": "home",
+    "#find-support": "families",
+    "#parenting-library": "families",
+    "#trainings": "providers",
+    "#canopymass": "grantees",
+    "#impact": "impact"
+  };
+  document.querySelectorAll('a[href^="#"]').forEach((a) => {
+    const target = hashToTab[a.getAttribute("href")];
+    if (target) {
+      a.addEventListener("click", (e) => { e.preventDefault(); switchPortalTab(target); });
+    }
+  });
+
+  // === Persistent WCAG 2.1 AA Accessibility Toolbar ===
+  document.querySelectorAll("[data-a11y-font]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const sz = btn.dataset.a11yFont;
+      document.documentElement.setAttribute("data-a11y-font", sz);
+      document.querySelectorAll("[data-a11y-font]").forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-pressed", String(active));
+      });
+    });
+  });
+  function wireToggle(id, cls) {
+    const btn = document.getElementById(id);
+    if (!btn) return;
+    btn.addEventListener("click", () => {
+      const on = document.documentElement.classList.toggle(cls);
+      btn.setAttribute("aria-pressed", String(on));
+    });
+  }
+  wireToggle("a11y-contrast", "a11y-high-contrast");
+  wireToggle("a11y-focus", "a11y-enhanced-focus");
+  wireToggle("a11y-motion", "a11y-reduce-motion");
+  const resetA11y = document.getElementById("a11y-reset");
+  if (resetA11y) {
+    resetA11y.addEventListener("click", () => {
+      document.documentElement.removeAttribute("data-a11y-font");
+      document.documentElement.classList.remove("a11y-high-contrast", "a11y-enhanced-focus", "a11y-reduce-motion");
+      document.querySelectorAll("[data-a11y-font]").forEach((b) => {
+        const active = b.dataset.a11yFont === "100";
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-pressed", String(active));
+      });
+      ["a11y-contrast", "a11y-focus", "a11y-motion"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.setAttribute("aria-pressed", "false");
+      });
+    });
+  }
 })();

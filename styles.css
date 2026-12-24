@@ -206,3 +206,138 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   .hero-trust-row, .editorial-mini-grid, .locator-controls, .locator-grid, .guide-grid, .training-grid, .metric-list { grid-template-columns: 1fr; }
   .amount-group { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* === Wave 3B Structural Upgrade: WCAG 2.1 AA Toolbar & Multi-View Portal === */
+html[data-a11y-font="115"] { font-size: 115%; }
+html[data-a11y-font="130"] { font-size: 130%; }
+html.a11y-high-contrast body { background: #FFFFFF !important; color: #000000 !important; }
+html.a11y-high-contrast .section-alt, html.a11y-high-contrast .location-card, html.a11y-high-contrast .portal-card, html.a11y-high-contrast .grantee-card {
+  background: #FFFFFF !important;
+  border: 2px solid #000000 !important;
+  color: #000000 !important;
+}
+html.a11y-enhanced-focus *:focus-visible {
+  outline: 3px solid #D97706 !important;
+  outline-offset: 2px !important;
+}
+html.a11y-reduce-motion *, html.a11y-reduce-motion *::before, html.a11y-reduce-motion *::after {
+  animation-duration: 0.001ms !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+.a11y-toolbar {
+  background: #0F3E46;
+  color: #FAF7F2;
+  border-bottom: 1px solid rgba(255,255,255,0.14);
+  font-size: 0.82rem;
+}
+.a11y-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 0;
+  flex-wrap: wrap;
+}
+.a11y-label { font-weight: 700; letter-spacing: 0.02em; }
+.a11y-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.a11y-group { display: inline-flex; gap: 4px; }
+.a11y-btn {
+  background: rgba(255,255,255,0.12);
+  color: #FAF7F2;
+  border: 1px solid rgba(255,255,255,0.28);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+.a11y-btn.active, .a11y-btn[aria-pressed="true"] {
+  background: #E09F3E;
+  color: #0F2A2E;
+  border-color: #E09F3E;
+}
+.a11y-btn:hover { background: rgba(255,255,255,0.22); }
+.a11y-btn.active:hover, .a11y-btn[aria-pressed="true"]:hover { background: #E9AE55; }
+.nav-tab {
+  background: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  padding: 8px 10px;
+  font-family: inherit;
+  font-size: 0.93rem;
+  font-weight: 700;
+  color: #163A40;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+  white-space: nowrap;
+}
+.nav-tab:hover { color: #165A64; }
+.nav-tab.active {
+  color: #165A64;
+  border-bottom-color: #C84B5B;
+}
+.portal-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.portal-card {
+  text-align: left;
+  background: #FFFFFF;
+  border: 1px solid rgba(22, 90, 100, 0.16);
+  border-top: 4px solid #165A64;
+  border-radius: 14px;
+  padding: 18px;
+  cursor: pointer;
+  font-family: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.portal-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(15, 62, 70, 0.10);
+}
+.portal-card-kicker {
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #C84B5B;
+}
+.portal-card strong { font-size: 1.04rem; color: #0F2A2E; }
+.portal-card p { margin: 0; font-size: 0.88rem; color: #4A6064; line-height: 1.45; }
+.portal-card-cta { margin-top: auto; font-size: 0.86rem; font-weight: 800; color: #165A64; }
+.grantee-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.grantee-card {
+  background: #FAF7F2;
+  border: 1px solid rgba(22, 90, 100, 0.16);
+  border-radius: 14px;
+  padding: 20px;
+}
+.grantee-tag {
+  display: inline-block;
+  background: #165A64;
+  color: #FAF7F2;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+.grantee-card h3 { margin: 0 0 8px; font-size: 1.1rem; color: #0F2A2E; }
+.grantee-card p { margin: 0; font-size: 0.9rem; color: #4A6064; line-height: 1.5; }
+@media (max-width: 980px) {
+  .portal-cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grantee-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .portal-cards-grid { grid-template-columns: 1fr; }
+}

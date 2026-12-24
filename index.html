@@ -32,6 +32,23 @@
     </div>
   </div>
 
+  <div class="a11y-toolbar" role="region" aria-label="WCAG 2.1 AA Accessibility Controls">
+    <div class="container a11y-inner">
+      <span class="a11y-label">WCAG 2.1 AA Accessibility:</span>
+      <div class="a11y-controls">
+        <div class="a11y-group" role="group" aria-label="Text size">
+          <button type="button" class="a11y-btn active" data-a11y-font="100" aria-pressed="true">A 100%</button>
+          <button type="button" class="a11y-btn" data-a11y-font="115" aria-pressed="false">A+ 115%</button>
+          <button type="button" class="a11y-btn" data-a11y-font="130" aria-pressed="false">A++ 130%</button>
+        </div>
+        <button type="button" class="a11y-btn" id="a11y-contrast" aria-pressed="false">High Contrast</button>
+        <button type="button" class="a11y-btn" id="a11y-focus" aria-pressed="false">Focus Outlines</button>
+        <button type="button" class="a11y-btn" id="a11y-motion" aria-pressed="false">Reduce Motion</button>
+        <button type="button" class="a11y-btn a11y-reset" id="a11y-reset">Reset</button>
+      </div>
+    </div>
+  </div>
+
   <header class="site-header">
     <div class="container header-inner">
       <a href="#top" class="brand-lockup" aria-label="Children's Trust Massachusetts Home">
@@ -53,20 +70,20 @@
       </button>
 
       <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
-        <ul class="nav-list">
-          <li><a href="#find-support" data-i18n="navSupport">Find Support</a></li>
-          <li><a href="#parenting-library" data-i18n="navLibrary">One Tough Job</a></li>
-          <li><a href="#trainings" data-i18n="navTrainings">Trainings &amp; Events</a></li>
-          <li><a href="#canopymass" data-i18n="navCanopy">CanopyMass</a></li>
-          <li><a href="#impact" data-i18n="navImpact">Impact &amp; Give</a></li>
+        <ul class="nav-list" role="tablist" aria-label="Statewide portal sections">
+          <li role="presentation"><button type="button" role="tab" class="nav-tab active" data-portal-tab="home" aria-selected="true" data-i18n="tabHome">Home</button></li>
+          <li role="presentation"><button type="button" role="tab" class="nav-tab" data-portal-tab="families" aria-selected="false" data-i18n="tabFamilies">Parents &amp; Families</button></li>
+          <li role="presentation"><button type="button" role="tab" class="nav-tab" data-portal-tab="providers" aria-selected="false" data-i18n="tabProviders">Providers &amp; Training</button></li>
+          <li role="presentation"><button type="button" role="tab" class="nav-tab" data-portal-tab="grantees" aria-selected="false" data-i18n="tabGrantees">Grantees &amp; Programs</button></li>
+          <li role="presentation"><button type="button" role="tab" class="nav-tab" data-portal-tab="impact" aria-selected="false" data-i18n="tabImpact">Impact &amp; Donate</button></li>
         </ul>
-        <a href="#impact" class="btn btn-coral nav-donate" data-i18n="navDonate">Donate</a>
+        <button type="button" class="btn btn-coral nav-donate" data-jump-tab="impact" data-i18n="navDonate">Donate</button>
       </nav>
     </div>
   </header>
 
   <main id="main-content">
-    <section id="top" class="hero">
+    <section id="top" class="hero" data-view-group="home">
       <div class="container hero-grid">
         <div class="hero-content">
           <p class="eyebrow">
@@ -122,7 +139,45 @@
       </div>
     </section>
 
-    <section id="find-support" class="section section-alt" aria-labelledby="locator-heading">
+    <section id="home-pathways" class="section section-alt" data-view-group="home" aria-label="Explore Children's Trust Massachusetts">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">Statewide Prevention Portal • Interactive Prototype</p>
+            <h2>Explore Programs Across All 14 Massachusetts Counties</h2>
+          </div>
+          <p class="section-intro">Choose your role to jump straight to local family support, CVENT professional trainings, CanopyMass grantee coalitions, or legislative impact.</p>
+        </div>
+        <div class="portal-cards-grid">
+          <button type="button" class="portal-card" data-jump-tab="families">
+            <span class="portal-card-kicker">Parents &amp; Caregivers</span>
+            <strong>Family Center &amp; Healthy Families Finder</strong>
+            <p>Search 16+ regional hubs by county, region, language, Safe Sleep, Fatherhood, or drop-in groups.</p>
+            <span class="portal-card-cta">Open Parents &amp; Families →</span>
+          </button>
+          <button type="button" class="portal-card" data-jump-tab="providers">
+            <span class="portal-card-kicker">Workforce &amp; Educators</span>
+            <strong>CVENT Trainings &amp; CEU Workshops</strong>
+            <p>Register for Safe Kids Thrive, Child Passenger Safety, and Protective Factors workshops with .ics exports.</p>
+            <span class="portal-card-cta">Open Providers &amp; Training →</span>
+          </button>
+          <button type="button" class="portal-card" data-jump-tab="grantees">
+            <span class="portal-card-kicker">Coalitions &amp; Grantees</span>
+            <strong>CanopyMass &amp; 14-County Network</strong>
+            <p>Preview the Feb 2027 statewide neglect-prevention coalition and funded Massachusetts community partners.</p>
+            <span class="portal-card-cta">Open Grantees &amp; Programs →</span>
+          </button>
+          <button type="button" class="portal-card" data-jump-tab="impact">
+            <span class="portal-card-kicker">Donors &amp; Legislators</span>
+            <strong>FY27 Impact &amp; GiveButter Giving</strong>
+            <p>Review public–private prevention ROI, annual reach metrics, and GiveButter + Kindful donor flow.</p>
+            <span class="portal-card-cta">Open Impact &amp; Donate →</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="find-support" class="section section-alt" data-view-group="families" hidden aria-labelledby="locator-heading">
       <div class="container">
         <div class="section-header">
           <div>
@@ -135,6 +190,18 @@
         </div>
 
         <div class="locator-controls" role="search" aria-label="Massachusetts family support locator">
+          <div class="control-group">
+            <label for="region-select">Massachusetts Region</label>
+            <select id="region-select" name="region">
+              <option value="all">All 5 Regions</option>
+              <option value="Greater Boston">Greater Boston (Suffolk, Norfolk)</option>
+              <option value="Northeast">Northeast MA (Middlesex, Essex)</option>
+              <option value="Central">Central MA (Worcester)</option>
+              <option value="Western">Western MA (Hampden, Hampshire, Franklin, Berkshire)</option>
+              <option value="Southeast & Cape">Southeast &amp; Cape/Islands (Bristol, Plymouth, Barnstable, Dukes, Nantucket)</option>
+            </select>
+          </div>
+
           <div class="control-group">
             <label for="county-select" data-i18n="labelCounty">Massachusetts County</label>
             <select id="county-select" name="county">
@@ -163,6 +230,8 @@
               <option value="Healthy Families MA">Healthy Families MA (First-Time Parents ≤ 23)</option>
               <option value="Family Center">Family Centers (Drop-In &amp; Parenting Groups)</option>
               <option value="Fatherhood Initiative">Fatherhood Initiative (Dads &amp; Male Caregivers)</option>
+              <option value="Safe Sleep">Safe Sleep Education &amp; Crib Distribution</option>
+              <option value="Training">Family Support &amp; Provider Training Hubs</option>
               <option value="SAFE Child Communities">SAFE Child Communities Coalition</option>
             </select>
           </div>
@@ -182,7 +251,7 @@
       </div>
     </section>
 
-    <section id="parenting-library" class="section" aria-labelledby="library-heading">
+    <section id="parenting-library" class="section" data-view-group="families" hidden aria-labelledby="library-heading">
       <div class="container">
         <div class="section-header">
           <div>
@@ -207,7 +276,7 @@
       </div>
     </section>
 
-    <section id="canopymass" class="section section-canopy" aria-labelledby="canopy-heading">
+    <section id="canopymass" class="section section-canopy" data-view-group="grantees" hidden aria-labelledby="canopy-heading">
       <div class="container canopy-grid">
         <div class="canopy-copy">
           <span class="canopy-badge">CanopyMass • Launching February 2027</span>
@@ -250,7 +319,37 @@
       </div>
     </section>
 
-    <section id="trainings" class="section section-alt" aria-labelledby="trainings-heading">
+    
+    <section id="grantee-network" class="section" data-view-group="grantees" hidden aria-label="Statewide Grantee Network">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="section-kicker">FY27 Funded Partner Network • Illustrative Prototype Summary</p>
+            <h2>Massachusetts Grantee &amp; Program Coverage</h2>
+          </div>
+          <p class="section-intro">Children’s Trust funds community-based agencies across every Massachusetts region with standardized outcome reporting and bilingual family access.</p>
+        </div>
+        <div class="grantee-grid">
+          <article class="grantee-card">
+            <span class="grantee-tag">Healthy Families MA</span>
+            <h3>25+ Home Visiting Sites Statewide</h3>
+            <p>Evidence-based home visiting for first-time parents age 23 and under, supporting newborn health, Safe Sleep, and educational/career goals.</p>
+          </article>
+          <article class="grantee-card">
+            <span class="grantee-tag">Family Centers</span>
+            <h3>35+ Community Drop-In Hubs</h3>
+            <p>Welcoming neighborhood hubs offering parenting education, playgroups, concrete supports, and warm FindHelp referrals in 8+ languages.</p>
+          </article>
+          <article class="grantee-card">
+            <span class="grantee-tag">Fatherhood &amp; Safe Sleep</span>
+            <h3>Targeted Prevention Grants</h3>
+            <p>Peer-led Fatherhood circles, hospital-to-home Safe Sleep crib partnerships, and SAFE Child Communities municipal coalitions.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="trainings" class="section section-alt" data-view-group="providers" hidden aria-labelledby="trainings-heading">
       <div class="container">
         <div class="section-header">
           <div>
@@ -266,7 +365,7 @@
       </div>
     </section>
 
-    <section id="impact" class="section" aria-labelledby="impact-heading">
+    <section id="impact" class="section" data-view-group="impact" hidden aria-labelledby="impact-heading">
       <div class="container">
         <div class="section-header">
           <div>
