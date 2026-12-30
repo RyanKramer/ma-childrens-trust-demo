@@ -691,7 +691,7 @@
 
 // --- Step 2 i18n Completer: ensures 100% of headings & dynamic labels translate cleanly ---
 (function initEsCompleter() {
-  var ES_MAP = {"Explore Programs Across All 14 Massachusetts Counties":"Explore Programas en los 14 Condados de Massachusetts","Massachusetts Grantee & Program Coverage":"Cobertura de Programas y Beneficiarios en Massachusetts","Details":"Detalles","Safe Kids Thrive":"Safe Kids Thrive (Prevención Infantil)","CanopyMass":"CanopyMass (Red Comunitaria)","Parenting Guides & Resources":"Guías y Recursos para Padres","Upcoming Trainings":"Capacitaciones Próximas"};
+  var ES_MAP = {"Explore Programs Across All 14 Massachusetts Counties":"Explore Programas en los 14 Condados de Massachusetts","Massachusetts Grantee & Program Coverage":"Cobertura de Programas y Beneficiarios en Massachusetts","Details":"Detalles","Safe Kids Thrive":"Safe Kids Thrive (Prevención Infantil)","CanopyMass":"CanopyMass (Red Comunitaria)","Parenting Guides & Resources":"Guías y Recursos para Padres","Upcoming Trainings":"Capacitaciones Próximas","Programs":"Programas","Digital Ecosystem":"Ecosistema Digital"};
   var EN_BACK = {};
   Object.keys(ES_MAP).forEach(function (k) { EN_BACK[ES_MAP[k]] = k; });
   function applyMap(toEs) {
